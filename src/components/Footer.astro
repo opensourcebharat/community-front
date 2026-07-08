@@ -1,0 +1,77 @@
+---
+import { SITE, NAV_LINKS, SOCIAL } from "../config/site";
+
+const year = new Date().getFullYear();
+const socials = [
+  { key: "github", label: "GitHub", href: SOCIAL.github },
+  { key: "discord", label: "Discord", href: SOCIAL.discord },
+  { key: "linkedin", label: "LinkedIn", href: SOCIAL.linkedin },
+].filter((s) => s.href);
+---
+
+<footer class="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-sm">
+        <div class="flex items-center gap-2.5">
+          <img src="/favicon.svg" alt="" width="28" height="28" class="h-7 w-7" />
+          <span class="font-semibold text-slate-900 dark:text-white">{SITE.name}</span>
+        </div>
+        <p class="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+          {SITE.description}
+        </p>
+      </div>
+
+      <div class="flex gap-12">
+        <div>
+          <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Explore</h3>
+          <ul class="mt-3 space-y-2">
+            {
+              NAV_LINKS.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="text-sm text-slate-600 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        {
+          socials.length > 0 && (
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Community</h3>
+              <ul class="mt-3 space-y-2">
+                {socials.map((s) => (
+                  <li>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-sm text-slate-600 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400"
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-2 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-400"
+    >
+      <p>© {year} {SITE.name}. Released under open source licenses.</p>
+      <p class="flex items-center gap-1.5">
+        Made with <span class="text-brand-500" aria-hidden="true">♥</span> in Bharat 🇮🇳
+      </p>
+    </div>
+  </div>
+</footer>

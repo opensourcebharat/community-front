@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Button from "../components/Button.astro";
+import { SITE, SOCIAL } from "../config/site";
+
+const principles = [
+  {
+    title: "Open by default",
+    body: "Code, designs and decisions happen in the open. Transparency builds trust and better software.",
+  },
+  {
+    title: "For everyone",
+    body: "Our tools are free and accessible — no cost, no ads, no lock-in, available in your language.",
+  },
+  {
+    title: "Built together",
+    body: "Contributors of every skill level are welcome. We mentor, review and ship as a community.",
+  },
+  {
+    title: "Quality first",
+    body: "We sweat the details: fast, private, well-documented software that people love to use.",
+  },
+];
+---
+
+<BaseLayout
+  title="About us"
+  description="Learn about the Open Source Bharat community — our mission, values and how to get involved."
+>
+  <Section class="py-16 sm:py-20" width="narrow">
+    <p class="text-sm font-semibold uppercase tracking-wide text-brand-600 dark:text-brand-400">
+      About us
+    </p>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+      A community building open source, in Bharat, for the world
+    </h1>
+    <div class="prose-osb mt-6">
+      <p>
+        <strong>{SITE.name}</strong> is a community-driven organization on a
+        simple mission: build high-quality, free and open source software that
+        anyone can use, learn from and improve. We work across modern
+        technologies and AI, and everything we make is released in the open.
+      </p>
+      <p>
+        We started because great tools shouldn't be locked behind paywalls or
+        closed source. By building in public and welcoming contributors from
+        every background, we aim to grow a thriving ecosystem of software that
+        serves people first.
+      </p>
+    </div>
+  </Section>
+
+  <Section class="pb-16">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {
+        principles.map((p) => (
+          <div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
+            <h3 class="font-semibold text-slate-900 dark:text-white">{p.title}</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section class="pb-20" width="narrow">
+    <div class="rounded-3xl bg-slate-50 px-6 py-12 text-center sm:px-12 dark:bg-slate-900/50">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        Get involved
+      </h2>
+      <p class="mx-auto mt-3 max-w-lg text-slate-600 dark:text-slate-400">
+        Found a bug, have an idea, or want to contribute code or docs? We'd love
+        to have you. Reach out or jump straight into our repositories.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        {
+          SOCIAL.github && (
+            <Button href={SOCIAL.github} size="lg" target="_blank" rel="noopener noreferrer">
+              Explore our GitHub
+            </Button>
+          )
+        }
+        <Button href={`mailto:${SITE.email}`} variant="secondary" size="lg">
+          Email us
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

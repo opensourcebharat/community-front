@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Lekhini Trader profile annotating a chart">
+  <rect width="640" height="360" fill="#0b1220"/>
+  <!-- chart panel -->
+  <rect x="40" y="30" width="560" height="300" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <!-- gridlines -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="40" y1="100" x2="600" y2="100"/>
+    <line x1="40" y1="170" x2="600" y2="170"/>
+    <line x1="40" y1="240" x2="600" y2="240"/>
+  </g>
+  <!-- candlesticks -->
+  <g stroke-width="6">
+    <g stroke="#22c55e"><line x1="90" y1="200" x2="90" y2="270"/><line x1="130" y1="180" x2="130" y2="250"/><line x1="250" y1="150" x2="250" y2="210"/><line x1="330" y1="120" x2="330" y2="180"/><line x1="450" y1="100" x2="450" y2="150"/></g>
+    <g stroke="#ef4444"><line x1="170" y1="170" x2="170" y2="240"/><line x1="210" y1="160" x2="210" y2="220"/><line x1="290" y1="140" x2="290" y2="200"/><line x1="370" y1="130" x2="370" y2="200"/><line x1="410" y1="110" x2="410" y2="170"/></g>
+  </g>
+  <g stroke-width="1.5">
+    <g stroke="#22c55e"><line x1="90" y1="190" x2="90" y2="280"/><line x1="130" y1="170" x2="130" y2="260"/><line x1="250" y1="140" x2="250" y2="220"/><line x1="330" y1="110" x2="330" y2="190"/><line x1="450" y1="92" x2="450" y2="160"/></g>
+  </g>
+
+  <!-- Fibonacci retracement (annotation) -->
+  <g stroke-dasharray="5 4" stroke-width="1.5" font-family="ui-monospace, monospace" font-size="9">
+    <line x1="60" y1="100" x2="580" y2="100" stroke="#f59e0b"/><text x="584" y="103" fill="#f59e0b">0.0</text>
+    <line x1="60" y1="140" x2="580" y2="140" stroke="#a78bfa"/><text x="584" y="143" fill="#a78bfa">0.382</text>
+    <line x1="60" y1="170" x2="580" y2="170" stroke="#60a5fa"/><text x="584" y="173" fill="#60a5fa">0.5</text>
+    <line x1="60" y1="210" x2="580" y2="210" stroke="#a78bfa"/><text x="584" y="213" fill="#a78bfa">0.618</text>
+    <line x1="60" y1="270" x2="580" y2="270" stroke="#f59e0b"/><text x="584" y="273" fill="#f59e0b">1.0</text>
+  </g>
+  <!-- trendline (annotation) -->
+  <line x1="80" y1="275" x2="470" y2="95" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- toolbar (horizontal, trader profile) -->
+  <rect x="210" y="305" width="220" height="36" rx="18" fill="#0f172a" stroke="#334155"/>
+  <circle cx="232" cy="323" r="5" fill="#22c55e"/>
+  <g fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round">
+    <path d="M256 323 l16 0 m-6 -6 l6 6 -6 6"/>      <!-- trendline/arrow -->
+    <path d="M288 315 l0 16 M284 319 l8 0 M285 327 l6 0"/> <!-- fib -->
+    <rect x="312" y="316" width="14" height="14" rx="2"/> <!-- rect -->
+    <circle cx="354" cy="323" r="7"/>                  <!-- ellipse -->
+    <path d="M380 331 l14 -16"/>                        <!-- pen -->
+    <rect x="404" y="318" width="14" height="9" rx="2"/> <!-- highlighter -->
+  </g>
+</svg>

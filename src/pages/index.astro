@@ -1,0 +1,188 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Button from "../components/Button.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { SITE, SOCIAL } from "../config/site";
+
+const products = (await getCollection("products")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = products.filter((p) => p.data.featured).slice(0, 3);
+const showcase = featured.length > 0 ? featured : products.slice(0, 3);
+
+const values = [
+  {
+    title: "Free for everyone",
+    body: "Every product is free to use, with no ads, no tracking and no paywalls. Built for the public good.",
+    icon: "gift",
+  },
+  {
+    title: "Truly open source",
+    body: "Source code lives in the open under permissive licenses. Read it, fork it, ship it, improve it.",
+    icon: "code",
+  },
+  {
+    title: "Community driven",
+    body: "Built by volunteers across Bharat and beyond. Anyone can contribute ideas, code or docs.",
+    icon: "users",
+  },
+  {
+    title: "Fast & private",
+    body: "Lightweight tools that respect your data and run where you need them — including offline.",
+    icon: "bolt",
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <Section class="relative overflow-hidden pt-20 pb-16 sm:pt-28 sm:pb-24">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-gradient-to-b from-brand-50 via-white to-white dark:from-brand-950/30 dark:via-slate-950 dark:to-slate-950"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="mx-auto max-w-3xl text-center">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300"
+      >
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-500"></span>
+        </span>
+        New open source community
+      </span>
+
+      <h1
+        class="mt-6 text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl dark:text-white"
+      >
+        Open source software,
+        <span class="bg-gradient-to-r from-brand-600 to-leaf-600 bg-clip-text text-transparent">
+          built in Bharat
+        </span>
+      </h1>
+      <p class="mt-6 text-lg leading-8 text-slate-600 dark:text-slate-400">
+        {SITE.description}
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <Button href="/products/" size="lg">Explore products</Button>
+        {
+          SOCIAL.github && (
+            <Button href={SOCIAL.github} variant="secondary" size="lg" target="_blank" rel="noopener noreferrer">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              View on GitHub
+            </Button>
+          )
+        }
+      </div>
+    </div>
+  </Section>
+
+  <!-- Featured products -->
+  <Section class="py-12 sm:py-16">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          Our products
+        </h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-400">
+          Free tools across technologies and AI — start with our first release.
+        </p>
+      </div>
+      <a
+        href="/products/"
+        class="hidden shrink-0 text-sm font-semibold text-brand-600 hover:text-brand-700 sm:inline dark:text-brand-400"
+      >
+        View all →
+      </a>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        showcase.map((p) => (
+          <ProductCard
+            slug={p.id}
+            name={p.data.name}
+            tagline={p.data.tagline}
+            summary={p.data.summary}
+            icon={p.data.icon}
+            status={p.data.status}
+            tags={p.data.tags}
+          />
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Values -->
+  <Section class="py-12 sm:py-16">
+    <div class="rounded-3xl bg-slate-50 px-6 py-12 sm:px-12 dark:bg-slate-900/50">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          What we stand for
+        </h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-400">
+          Software should be open, accessible and built together.
+        </p>
+      </div>
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((v) => (
+            <div class="rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-900">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  {v.icon === "gift" && (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12M3.75 11.25h16.5M12 7.5v13.5" />
+                  )}
+                  {v.icon === "code" && (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+                  )}
+                  {v.icon === "users" && (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                  )}
+                  {v.icon === "bolt" && (
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                  )}
+                </svg>
+              </div>
+              <h3 class="mt-4 font-semibold text-slate-900 dark:text-white">{v.title}</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{v.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section class="py-16 sm:py-24">
+    <div
+      class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 to-brand-700 px-6 py-14 text-center sm:px-12"
+    >
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Build the future of open source, together
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-brand-50">
+        Whether you write code, docs or design — there's a place for you in the
+        Open Source Bharat community.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        {
+          SOCIAL.github && (
+            <Button href={SOCIAL.github} variant="secondary" size="lg" target="_blank" rel="noopener noreferrer">
+              Contribute on GitHub
+            </Button>
+          )
+        }
+        <Button href="/about/" variant="ghost" size="lg" class="text-white hover:bg-white/10">
+          Learn about us
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

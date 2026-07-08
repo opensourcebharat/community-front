@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode: add/remove `.dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Design tokens (Tailwind v4 CSS-first config).
+  `brand` = saffron, `leaf` = India green. Subtle, accessible, no web fonts.
+  These generate utilities like `bg-brand-500`, `text-leaf-600`, `ring-brand-400`.
+*/
+@theme {
+  --font-sans: "Inter var", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* Saffron */
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+  --color-brand-800: #9a3412;
+  --color-brand-900: #7c2d12;
+  --color-brand-950: #431407;
+
+  /* India green */
+  --color-leaf-50: #f0fdf4;
+  --color-leaf-100: #dcfce7;
+  --color-leaf-200: #bbf7d0;
+  --color-leaf-300: #86efac;
+  --color-leaf-400: #4ade80;
+  --color-leaf-500: #22c55e;
+  --color-leaf-600: #16a34a;
+  --color-leaf-700: #15803d;
+  --color-leaf-800: #166534;
+  --color-leaf-900: #14532d;
+  --color-leaf-950: #052e16;
+
+  --radius-card: 1rem;
+}
+
+/* Base resets / niceties */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-white text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300;
+  font-family: var(--font-sans);
+}
+
+/* Consistent focus ring for keyboard users */
+:where(a, button, input, textarea, select, summary):focus-visible {
+  @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-950;
+}
+
+/* Subtle hand-tuned typography for rendered Markdown (docs + product bodies) */
+.prose-osb {
+  @apply max-w-none text-slate-700 dark:text-slate-300;
+}
+.prose-osb :where(h1, h2, h3, h4) {
+  @apply font-semibold tracking-tight text-slate-900 dark:text-white scroll-mt-24;
+}
+.prose-osb h1 {
+  @apply text-3xl sm:text-4xl mb-6;
+}
+.prose-osb h2 {
+  @apply text-2xl mt-12 mb-4 pb-2 border-b border-slate-200 dark:border-slate-800;
+}
+.prose-osb h3 {
+  @apply text-xl mt-8 mb-3;
+}
+.prose-osb p {
+  @apply my-4 leading-7;
+}
+.prose-osb a {
+  @apply font-medium text-brand-600 underline decoration-brand-300 underline-offset-2 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300;
+}
+.prose-osb ul {
+  @apply my-4 list-disc space-y-1 pl-6;
+}
+.prose-osb ol {
+  @apply my-4 list-decimal space-y-1 pl-6;
+}
+.prose-osb code {
+  @apply rounded bg-slate-100 px-1.5 py-0.5 text-[0.875em] font-mono text-brand-700 dark:bg-slate-800 dark:text-brand-300;
+}
+.prose-osb pre {
+  @apply my-6 overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm text-slate-100 dark:bg-black/60 dark:ring-1 dark:ring-white/10;
+}
+.prose-osb pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+.prose-osb blockquote {
+  @apply my-6 border-l-4 border-brand-300 pl-4 italic text-slate-600 dark:text-slate-400;
+}
+.prose-osb table {
+  @apply my-6 w-full text-left text-sm;
+}
+.prose-osb th {
+  @apply border-b border-slate-300 pb-2 font-semibold text-slate-900 dark:border-slate-700 dark:text-white;
+}
+.prose-osb td {
+  @apply border-b border-slate-200 py-2 dark:border-slate-800;
+}
+.prose-osb img {
+  @apply my-6 rounded-xl ring-1 ring-slate-200 dark:ring-slate-800;
+}

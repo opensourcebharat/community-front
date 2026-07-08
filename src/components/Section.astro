@@ -1,0 +1,22 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+  /** Constrain inner content width. Defaults to the standard 6xl container. */
+  width?: "default" | "wide" | "narrow";
+}
+
+const { id, class: className = "", width = "default" } = Astro.props;
+
+const widths: Record<string, string> = {
+  narrow: "max-w-3xl",
+  default: "max-w-6xl",
+  wide: "max-w-7xl",
+};
+---
+
+<section id={id} class:list={["px-4 sm:px-6", className]}>
+  <div class:list={["mx-auto", widths[width]]}>
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,23 @@
+{
+  "name": "opensourcebharat-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website for Open Source Bharat — free, open source products and tools.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "tailwindcss": "^4.1.4"
+  }
+}

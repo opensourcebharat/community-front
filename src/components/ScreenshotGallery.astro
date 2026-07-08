@@ -1,0 +1,74 @@
+---
+interface Props {
+  screenshots: { src: string; alt: string }[];
+}
+
+const { screenshots } = Astro.props;
+---
+
+{
+  screenshots.length > 0 && (
+    <div
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+      data-gallery
+    >
+      {screenshots.map((shot) => (
+        <button
+          type="button"
+          class="group overflow-hidden rounded-xl border border-slate-200 bg-slate-50 transition-all hover:border-brand-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+          data-shot={shot.src}
+          data-alt={shot.alt}
+        >
+          <img
+            src={shot.src}
+            alt={shot.alt}
+            loading="lazy"
+            class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </button>
+      ))}
+
+      <dialog
+        data-lightbox
+        class="m-auto max-w-4xl rounded-2xl bg-transparent p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      >
+        <div class="relative">
+          <img data-lightbox-img src="" alt="" class="w-full rounded-2xl" />
+          <button
+            type="button"
+            data-lightbox-close
+            aria-label="Close"
+            class="absolute right-3 top-3 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </dialog>
+    </div>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((gallery) => {
+    const dialog = gallery.querySelector<HTMLDialogElement>("[data-lightbox]");
+    const img = gallery.querySelector<HTMLImageElement>("[data-lightbox-img]");
+    const closeBtn = gallery.querySelector<HTMLElement>("[data-lightbox-close]");
+    if (!dialog || !img) return;
+
+    gallery.querySelectorAll<HTMLElement>("[data-shot]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        img.src = btn.dataset.shot ?? "";
+        img.alt = btn.dataset.alt ?? "";
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener("click", () => dialog.close());
+    // Close when clicking the backdrop.
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+</script>

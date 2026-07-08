@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Section from "../../components/Section.astro";
+import ProductCard from "../../components/ProductCard.astro";
+
+const products = (await getCollection("products")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  title="Products"
+  description="Browse the free and open source products built by the Open Source Bharat community."
+>
+  <Section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-2xl text-center">
+      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        Products
+      </h1>
+      <p class="mt-4 text-lg text-slate-600 dark:text-slate-400">
+        Free, open source tools across technologies and AI. Download, use and
+        contribute — no strings attached.
+      </p>
+    </div>
+
+    {
+      products.length > 0 ? (
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((p) => (
+            <ProductCard
+              slug={p.id}
+              name={p.data.name}
+              tagline={p.data.tagline}
+              summary={p.data.summary}
+              icon={p.data.icon}
+              status={p.data.status}
+              tags={p.data.tags}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="mt-12 text-center text-slate-500 dark:text-slate-400">
+          No products yet — check back soon.
+        </p>
+      )
+    }
+  </Section>
+</BaseLayout>
