@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Analytics from "@vercel/analytics/astro";
 import { SITE } from "../config/site";
 
 interface Props {
@@ -80,5 +81,6 @@ const ogImage = new URL(image, Astro.site ?? SITE.url).href;
       <slot />
     </main>
     <Footer />
+    <Analytics />
   </body>
 </html>
